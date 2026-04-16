@@ -230,7 +230,7 @@ class Study(object):
     @doc_inherit(save_plot, style=style_child_takes_over_parent)
     @doc_inherit(default_arguments_single_row, style=style_child_takes_over_parent)
     def mutation_fraction(
-        self, sample, reference, section=None, cluster=None, **kwargs
+        self, sample=None, reference=None, section=None, cluster=None, **kwargs
     ) -> dict:
         """Plot the mutation rates as histograms.
 
@@ -246,7 +246,7 @@ class Study(object):
     @doc_inherit(save_plot, style=style_child_takes_over_parent)
     @doc_inherit(default_arguments_single_row, style=style_child_takes_over_parent)
     def mutation_fraction_identity(
-        self, sample, reference, section=None, cluster=None, **kwargs
+        self, sample=None, reference=None, section=None, cluster=None, **kwargs
     ) -> dict:
         """Plot the mutation rates as histograms.
 
@@ -360,7 +360,7 @@ class Study(object):
     @save_plot
     @doc_inherit(save_plot, style=style_child_takes_over_parent)
     @doc_inherit(default_arguments_single_row, style=style_child_takes_over_parent)
-    def base_coverage(self, sample, reference, section=None, cluster=None, **kwargs):
+    def base_coverage(self, sample=None, reference=None, section=None, cluster=None, **kwargs):
         """Plot the base coverage of a single row of your dataframe."""
         return self.wrap_to_plotter(plotter.base_coverage, locals(), kwargs)
 
@@ -370,7 +370,7 @@ class Study(object):
     @doc_inherit(save_plot, style=style_child_takes_over_parent)
     @doc_inherit(default_arguments_single_row, style=style_child_takes_over_parent)
     def mutation_per_read_per_reference(
-        self, sample, reference, section=None, cluster=None, **kwargs
+        self, sample=None, reference=None, section=None, cluster=None, **kwargs
     ) -> dict:
         """Plot the number of mutations per read per reference as an histogram."""
         return self.wrap_to_plotter(
