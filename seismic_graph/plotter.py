@@ -990,7 +990,9 @@ def one_pager(df, xrange=[0, 0.15], plot_height_cov=250, plot_height_count=200, 
     # make coverage plot
     fig = mutation_per_read_per_reference(df)['fig']\
         .update_layout(height=plot_height_count, width=plot_width_first_col)
-    fig.update_xaxes(range=[-0.5, max(10, np.argwhere(row['sub_hist'] > 0).max())])
+    max_mut_idx = np.argwhere(row['sub_hist'] > 0)
+    max_x = max_mut_idx.max() if len(max_mut_idx) > 0 else 10
+    fig.update_xaxes(range=[-0.5, max(10, max_x)])
     fig.update_layout(title = 'Mutations per read')
     fig.update_layout(margin=margin)
     html_figs['mutations per read'] = export_fig(fig, format='html', name='mutations per read')
