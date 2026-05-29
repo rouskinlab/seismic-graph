@@ -44,10 +44,15 @@ def __index_selected(row, base_index, base_type, base_pairing, RNAstructure_use_
         index = list(set(index) & set(__find_base_in_sequence(row['sequence'], base_type)))
     
     if base_pairing != None:
-        base_pairing_switch = lambda idx, base, pairing: idx if (base=='.' and not pairing) or (base in ['(',')'] and pairing) else None 
+        base_pairing_switch = lambda idx, base, pairing: idx if (base=='.' and not pairing) or (base in ['(',')'] and pairing) else None
         structure = [base_pairing_switch(i,base,base_pairing) for i, base in enumerate(row['structure'])]
         index = list(set(index) & set([i for i in structure if i != None]))
-        
+
+    # Drop any requested positions that fall outside this row's sequence so we
+    # never index past the per-position data arrays (sequences vary per reference).
+    seq_len = len(row['sequence'])
+    index = [i for i in index if 0 <= i < seq_len]
+
     index.sort()
 
     return index

@@ -5,7 +5,7 @@ scipy
 matplotlib
 ipykernel
 scikit-learn
-dms_ci
+dms_ci>=0.2.2
 custom_inherit
 tqdm
 svglib

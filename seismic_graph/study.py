@@ -582,7 +582,7 @@ class Study(object):
     @plot_info(
         "binding_affinity",
         "Binding Affinity",
-        requirements={"rows": {"min": 1}, "references": {"min": 1, "max": 1}, "columns": ["experimental_variable"]}
+        requirements={"rows": {"min": 3}, "references": {"min": 1, "max": 1}, "columns": ["experimental_variable"]}
     )
     @save_plot
     @doc_inherit(save_plot, style=style_child_takes_over_parent)
